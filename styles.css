@@ -25,7 +25,8 @@
 
   --accent-success: #2f4b3c;
   --accent-success-bg: #e4ebe5;
-  --accent-warm: #5b4a34;
+  --accent-warm: #b54f2a;
+  --accent-warm-soft: rgba(181, 79, 42, 0.12);
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-hand: "Patrick Hand", "Bradley Hand", cursive;
@@ -208,6 +209,10 @@ a {
   margin-bottom: 0.85rem;
 }
 
+.eyebrow-accent {
+  color: var(--accent-warm);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -354,6 +359,11 @@ a {
   aspect-ratio: 1326 / 530;
   object-fit: cover;
   transition: opacity 0.28s ease;
+}
+
+.spread-plate.spread-plate-cover img {
+  aspect-ratio: 4 / 3.1;
+  object-fit: cover;
 }
 
 .spread-bar {
@@ -529,6 +539,172 @@ a {
   font-size: 1.12rem;
   color: var(--ink-900);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ==========================================================================
+   Inside the Book: Opening Story Preview Flipbook
+   ========================================================================== */
+.section-preview {
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.preview-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.preview-counter {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  min-width: 3.2rem;
+  text-align: center;
+}
+
+.flipbook-card {
+  background: var(--gutter-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-page);
+}
+
+.flipbook-stage {
+  background: var(--paper-toned);
+  border: 1px solid rgba(31, 30, 27, 0.12);
+  overflow: hidden;
+}
+
+.flipbook-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.5 / 1;
+  object-fit: cover;
+}
+
+.flipbook-caption-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.15rem 0.25rem 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.flipbook-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent-warm);
+  margin-bottom: 0.25rem;
+}
+
+.flipbook-caption-bar h3 {
+  font-size: 1.45rem;
+}
+
+.flipbook-caption-bar p {
+  font-size: 0.92rem;
+  color: var(--ink-700);
+}
+
+.flipbook-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 1rem;
+}
+
+.flipbook-thumb {
+  border: 1.5px solid var(--border-subtle);
+  background: var(--paper-light);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.flipbook-thumb:hover {
+  border-color: var(--ink-900);
+  transform: translateY(-1px);
+}
+
+.flipbook-thumb.is-active {
+  border-color: var(--accent-warm);
+  background: var(--accent-warm-soft);
+}
+
+.flipbook-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3 / 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.flipbook-thumb span {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-800);
+  text-align: center;
+}
+
+/* Official Reveal Page Drawer */
+.official-reveal-bar {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.official-reveal-note {
+  font-size: 0.86rem;
+  color: var(--ink-700);
+}
+
+.official-reveal-drawer {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--paper-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.official-reveal-drawer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(31, 30, 27, 0.14);
+}
+
+.official-reveal-caption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  text-align: center;
 }
 
 /* ==========================================================================
@@ -1093,11 +1269,41 @@ a {
   white-space: nowrap;
 }
 
-/* Cropped detail of "ZENO Tomatoes" crate in 11.ZenoBedroomSearch.jpg */
-.detail-crop-crate {
-  background-image: url("11.ZenoBedroomSearch.jpg");
-  background-size: 510% auto;
-  background-position: 4.5% 91.5%;
+/* Cropped detail of "ZENO Tomato's" close-up in assets/album/page-17.jpg */
+.detail-crop-crate-closeup {
+  background-image: url("assets/album/page-17.jpg");
+  background-size: 215% auto;
+  background-position: 6% 78%;
+}
+
+/* Cropped detail of "Apo didras kinda" in assets/album/page-07.jpg */
+.detail-crop-apo {
+  background-image: url("assets/album/page-07.jpg");
+  background-size: 360% auto;
+  background-position: 39% 78%;
+}
+
+/* Cropped detail of April's Kittens on the ottoman in assets/album/page-04.jpg */
+.detail-crop-ottoman {
+  background-image: url("assets/album/page-04.jpg");
+  background-size: 560% auto;
+  background-position: 39.5% 86%;
+}
+
+.scavenger-list {
+  margin: 0.5rem 0 1.2rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--ink-700);
+}
+
+.guide-full-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(31, 30, 27, 0.12);
 }
 
 /* ==========================================================================
@@ -1478,9 +1684,14 @@ a {
   .craft-grid,
   .discussion-card,
   .creators-grid,
-  .egg-article {
+  .egg-article,
+  .flipbook-caption-bar {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.6rem;
+  }
+
+  .flipbook-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .steps-grid {

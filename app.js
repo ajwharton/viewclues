@@ -2,26 +2,36 @@
   "use strict";
 
   /* ========================================================================
-     Hero Spread Switcher
+     Hero Cover & Spread Switcher
      ======================================================================== */
   const heroSpreads = [
     {
-      src: "10.ZenoArtRoom.jpg",
-      label: "Original Book Spread · The Art Room",
-      alt: "Hand-drawn spread from Zeno Cat showing Maizie searching the art room and Zeno's three vantage-point clues",
+      src: "assets/album/page-13.jpg",
+      label: "Front Cover · Zeno (Cat, Where Are You?)",
+      alt: "Front cover of Zeno (Cat, Where Are You?) by C.J. Risley and Nip Rogers",
+      isCover: true,
     },
     {
-      src: "11.ZenoBedroomSearch.jpg",
-      label: "Original Book Spread · The Bedroom",
-      alt: "Hand-drawn spread from Zeno Cat showing Maizie searching the bedroom and Zeno's three vantage-point clues",
+      src: "assets/album/page-12.jpg",
+      label: "Back Cover · A View Clue Puzzle Book",
+      alt: "Back cover of Zeno (Cat, Where Are You?) showing preview vignettes and View Clue seal",
+      isCover: true,
     },
     {
-      src: "9.ZenoLivingRm.jpg",
-      label: "Original Book Spread · The Living Room",
-      alt: "Hand-drawn spread from Zeno Cat showing Maizie searching the living room and Zeno's three vantage-point clues",
+      src: "assets/album/page-01.jpg",
+      label: "Opening Spread · Learning to Hide in the Woods",
+      alt: "Hand-drawn forest spread introducing Zeno hiding from predators and prey in spring, summer, and autumn",
+      isCover: false,
+    },
+    {
+      src: "assets/album/page-04.jpg",
+      label: "Puzzle Spread · The Art Room",
+      alt: "Hand-drawn spread showing Maizie searching the art room and Zeno's three view clues",
+      isCover: false,
     },
   ];
 
+  const heroSpreadPlate = document.getElementById("heroSpreadPlate");
   const heroSpreadImg = document.getElementById("heroSpreadImg");
   const heroSpreadLabel = document.getElementById("heroSpreadLabel");
   const heroTabs = document.querySelectorAll("[data-hero-spread]");
@@ -44,15 +54,117 @@
         heroSpreadImg.src = item.src;
         heroSpreadImg.alt = item.alt;
         heroSpreadLabel.textContent = item.label;
+        heroSpreadPlate.classList.toggle("spread-plate-cover", item.isCover);
         heroSpreadImg.style.opacity = "1";
       }, 150);
     });
   });
 
   /* ========================================================================
+     Inside the Book: Opening Story Preview Flipbook
+     ======================================================================== */
+  const storySpreads = [
+    {
+      src: "assets/album/page-15.jpg",
+      thumbLabel: "Epigraph",
+      tag: "Epigraph & Dedication",
+      title: "“Kids and cats are a paradox.”",
+      caption:
+        "Opening with a classic 1955 quote from Walter Chandoha’s Book of Cats and a dedication to the creators’ children and grandchildren.",
+    },
+    {
+      src: "assets/album/page-11.jpg",
+      thumbLabel: "The Woods",
+      tag: "Opening Spread",
+      title: "“Against all odds, Zeno lived long amongst the woods. Alone.”",
+      caption:
+        "High above the forested valley sits a quiet house—and deep in the woods below, a small tabby cat survives on his own.",
+    },
+    {
+      src: "assets/album/page-01.jpg",
+      thumbLabel: "View Clues",
+      tag: "Introducing “View Clues”",
+      title: "“To survive, he learned to hide, from predators and prey alike.”",
+      caption:
+        "In spring, summer, and autumn, readers first see Zeno in the woods alongside the three right-hand “view clues” showing what Zeno sees.",
+    },
+    {
+      src: "assets/album/page-02.jpg",
+      thumbLabel: "Winter Storm",
+      tag: "The Turning Point",
+      title: "“Not even Zeno could hide from Nature’s cold, wet fury.”",
+      caption:
+        "When snow blankets the forest, Zeno walks a good, long way until he spots a warmly lit house at twilight.",
+    },
+    {
+      src: "assets/album/page-03.jpg",
+      thumbLabel: "Maizie",
+      tag: "A Kind Welcome",
+      title: "“It’s okay; don’t be afraid. Here you can be warm and dry.”",
+      caption:
+        "Maizie stands still and speaks gently—wise to animal ways—until Zeno cautiously follows her through the front door.",
+    },
+    {
+      src: "assets/album/page-08.jpg",
+      thumbLabel: "The Kitchen",
+      tag: "Inside the House",
+      title: "A saucer of milk—and a crate named ZENO",
+      caption:
+        "Maizie hangs up her coat, pours milk for her visitor, and climbs onto a chair to pull down the wooden ZENO Tomato’s crate for his bed.",
+    },
+  ];
+
+  const flipbookImg = document.getElementById("flipbookImg");
+  const flipbookTag = document.getElementById("flipbookTag");
+  const flipbookTitle = document.getElementById("flipbookTitle");
+  const flipbookCaption = document.getElementById("flipbookCaption");
+  const flipbookThumbs = document.getElementById("flipbookThumbs");
+  const previewCounter = document.getElementById("previewCounter");
+  const btnPrevSpread = document.getElementById("btnPrevSpread");
+  const btnNextSpread = document.getElementById("btnNextSpread");
+
+  let currentStoryIdx = 0;
+
+  function renderStorySpread(idx) {
+    currentStoryIdx = (idx + storySpreads.length) % storySpreads.length;
+    const item = storySpreads[currentStoryIdx];
+
+    flipbookImg.src = item.src;
+    flipbookImg.alt = `${item.tag}: ${item.title}`;
+    flipbookTag.textContent = item.tag;
+    flipbookTitle.textContent = item.title;
+    flipbookCaption.textContent = item.caption;
+    previewCounter.textContent = `${currentStoryIdx + 1} / ${storySpreads.length}`;
+
+    flipbookThumbs.querySelectorAll(".flipbook-thumb").forEach((el, i) => {
+      el.classList.toggle("is-active", i === currentStoryIdx);
+      el.setAttribute("aria-selected", i === currentStoryIdx ? "true" : "false");
+    });
+  }
+
+  if (flipbookThumbs) {
+    storySpreads.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `flipbook-thumb${idx === 0 ? " is-active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+      btn.innerHTML = `
+        <img src="${item.src}" alt="${item.thumbLabel}" loading="lazy" />
+        <span>${item.thumbLabel}</span>
+      `;
+      btn.addEventListener("click", () => renderStorySpread(idx));
+      flipbookThumbs.appendChild(btn);
+    });
+
+    btnPrevSpread.addEventListener("click", () => renderStorySpread(currentStoryIdx - 1));
+    btnNextSpread.addEventListener("click", () => renderStorySpread(currentStoryIdx + 1));
+    renderStorySpread(0);
+  }
+
+  /* ========================================================================
      Interactive Spatial Puzzles Data
      Coordinates are percentages [0..100] of the spread image dimensions.
-     Left 3 panels (room) occupy roughly x: 0..75; Right clue column is x: 75..100.
      ======================================================================== */
   const puzzles = [
     {
@@ -62,13 +174,10 @@
       tabTitle: "The Art Room",
       title: "The Art Room",
       subtitle: "Maizie checks behind the piano, across the rug, and over the armchair.",
-      image: "10.ZenoArtRoom.jpg",
+      image: "assets/album/page-04.jpg",
       clueStartX: 74.5,
-      // Target: wicker ottoman in Panel 2 bottom center-right
       target: { xMin: 34.5, xMax: 44.5, yMin: 71, yMax: 95 },
-      // Reveal box (centered nicely on the wicker ottoman)
       revealBox: { left: 34.8, top: 72.5, width: 9.2, height: 21.5 },
-      // Near miss: wicker rocking chair right beside the ottoman
       nearMiss: {
         xMin: 25,
         xMax: 35,
@@ -78,7 +187,7 @@
       },
       hints: [
         "Look closely at the dark criss-crossing bars in all three of Zeno’s clues. What in the room has a woven lattice pattern?",
-        "Check the lower foreground of the middle panel—there’s a low, round wicker piece with a cat book resting right on top of it.",
+        "Check the lower foreground of the middle panel—there’s a low, round wicker ottoman with a cat book resting right on top of it.",
       ],
       solvedHeading: "You found Zeno — inside the wicker ottoman!",
       solvedText:
@@ -91,11 +200,10 @@
       tabTitle: "The Bedroom",
       title: "The Bedroom",
       subtitle: "Maizie climbs up to the stuffed animals, peers under the bed, and opens the wardrobe.",
-      image: "11.ZenoBedroomSearch.jpg",
+      image: "assets/album/page-10.jpg",
       clueStartX: 74.5,
-      // Target: top bunk of the bunk bed spanning right of Panel 1, top of Panel 2, left of Panel 3
-      target: { xMin: 20.5, xMax: 55.5, yMin: 11, yMax: 42 },
-      revealBox: { left: 26, top: 15, width: 23, height: 22 },
+      target: { xMin: 20.5, xMax: 56.5, yMin: 11, yMax: 42 },
+      revealBox: { left: 48.5, top: 12, width: 8.5, height: 22 },
       nearMiss: {
         xMin: 25,
         xMax: 50,
@@ -105,7 +213,7 @@
       },
       hints: [
         "In Clue 1, Zeno is peeking through wooden railings at eye level with the stuffed duck. In Clue 2, he’s looking straight down at Maizie!",
-        "Look high up in the middle panel, right above where Maizie is crawling under the bottom bed.",
+        "Look high up on the top bunk, right beside the wardrobe and above where Maizie is crawling.",
       ],
       solvedHeading: "You found Zeno — up on the top bunk!",
       solvedText:
@@ -118,25 +226,25 @@
       tabTitle: "The Living Room",
       title: "The Living Room",
       subtitle: "Maizie looks under the coffee table, climbs the sofa, and peeks behind the armchair.",
-      image: "9.ZenoLivingRm.jpg",
+      image: "assets/album/page-09.jpg",
       clueStartX: 74.5,
-      // Target: high perch on left side of room (top of tall left bookcase / curtain rod above starry window)
-      target: { xMin: 0.5, xMax: 17.5, yMin: 1, yMax: 27 },
-      revealBox: { left: 1.5, top: 2.5, width: 14.5, height: 18 },
+      // Verified against official Reveal Page (page-18.jpg): top of the far-left bookcase!
+      target: { xMin: 0.5, xMax: 13.5, yMin: 1, yMax: 24 },
+      revealBox: { left: 0.8, top: 1.5, width: 6.5, height: 15.5 },
       nearMiss: {
         xMin: 44,
         xMax: 59,
         yMin: 1,
         yMax: 28,
-        message: "Right height, opposite side! Look at Clue 3: the tall bookcase and table lamp are on the LEFT of Zeno’s view, facing toward the armchair.",
+        message: "Right height, opposite bookcase! Look at Clue 3: the tall bookcase and table lamp are on the LEFT of Zeno’s view, facing toward the armchair.",
       },
       hints: [
         "In Clues 1 and 2, Zeno is looking steeply DOWN at both the round coffee table and the back of the sofa—so he must be perched very high up!",
-        "In Clue 3, Zeno looks across the room from the far left side toward the right bookcase and armchair. Check high above the window and left bookcase in the first panel.",
+        "In Clue 3, Zeno looks across the room from the far left side toward the right bookcase and armchair. Check the very top of the tall bookcase in the first panel.",
       ],
-      solvedHeading: "You found Zeno — perched high on the left bookcase & window ledge!",
+      solvedHeading: "You found Zeno — on top of the far-left bookcase!",
       solvedText:
-        "From high up on the left side of the living room, Zeno looks steeply down at Maizie by the round coffee table and sofa, then straight across past the table lamp and bookcase toward the armchair.",
+        "Perched right on top of the tall bookcase in the upper-left corner, Zeno looks steeply down at Maizie by the coffee table and sofa, then straight across past the table lamp and bookcase toward the armchair.",
     },
     {
       id: "kitchen",
@@ -147,7 +255,6 @@
       subtitle: "Maizie crawls under the kitchen table, opens a lower cupboard, and checks the pantry.",
       image: "assets/puzzle-kitchen.jpg",
       clueStartX: 74.5,
-      // Target: top of the tall refrigerator (with cereal box & cookie jar) in Panel 2 right / Panel 3 left
       target: { xMin: 41.5, xMax: 54.5, yMin: 15, yMax: 42 },
       revealBox: { left: 42.5, top: 17.5, width: 11.2, height: 19 },
       nearMiss: {
@@ -174,7 +281,6 @@
       subtitle: "Maizie checks behind the coats, looks under the bench, and peeks by the grandfather clock.",
       image: "assets/puzzle-hallway.jpg",
       clueStartX: 74.5,
-      // Target: upper staircase landing & vertical wooden banister spindles (Panel 2 landing or Panel 3 upper landing)
       target: { xMin: 29.5, xMax: 74.2, yMin: 3, yMax: 56 },
       revealBox: { left: 59.5, top: 6, width: 14, height: 22 },
       nearMiss: {
@@ -227,6 +333,9 @@
   const feedbackHeading = document.getElementById("feedbackHeading");
   const feedbackText = document.getElementById("feedbackText");
 
+  const btnToggleOfficialReveal = document.getElementById("btnToggleOfficialReveal");
+  const officialRevealDrawer = document.getElementById("officialRevealDrawer");
+
   const zenoBadgeSvg = `
     <svg viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M7 13L5.5 4L13 8.5C15 7.8 16.5 7.5 18 7.5C19.5 7.5 21 7.8 23 8.5L30.5 4L29 13C30.5 15.2 31.2 17.8 30.8 20.5C30 25.8 24.8 29 18 29C11.2 29 6 25.8 5.2 20.5C4.8 17.8 5.5 15.2 7 13Z" fill="#FFFFFF" stroke="#24231F" stroke-width="1.8" stroke-linejoin="round"/>
@@ -266,7 +375,6 @@
   }
 
   function updateClueCrops(imageUrl) {
-    // Right-hand clue column is roughly x: 75%..100%, stacked in 3 equal rows (top, middle, bottom)
     const crops = [
       { el: clueCrop1, posY: "2%" },
       { el: clueCrop2, posY: "48.5%" },
@@ -349,7 +457,6 @@
   }
 
   function addMissMarker(xPct, yPct) {
-    // Keep at most 3 miss markers so the artwork stays clean
     const existing = roomHitOverlayEl.querySelectorAll(".guess-marker");
     if (existing.length >= 3) {
       existing[0].remove();
@@ -368,7 +475,6 @@
     const xPct = ((event.clientX - rect.left) / rect.width) * 100;
     const yPct = ((event.clientY - rect.top) / rect.height) * 100;
 
-    // Clicked on the right-hand clue column?
     if (xPct >= p.clueStartX) {
       setFeedback(
         "hint",
@@ -380,23 +486,15 @@
       return;
     }
 
-    // Check target hit
     const t = p.target;
     if (xPct >= t.xMin && xPct <= t.xMax && yPct >= t.yMin && yPct <= t.yMax) {
       solvedIds.add(p.id);
       showRevealRing(p);
-      setFeedback(
-        "solved",
-        "✓",
-        p.solvedHeading,
-        p.solvedText,
-        true
-      );
+      setFeedback("solved", "✓", p.solvedHeading, p.solvedText, true);
       renderTabs();
       return;
     }
 
-    // Check near-miss zone for extra helpful spatial feedback
     addMissMarker(xPct, yPct);
     if (
       p.nearMiss &&
@@ -409,7 +507,6 @@
       return;
     }
 
-    // Directional spatial nudge
     const targetCenterY = (t.yMin + t.yMax) / 2;
     let nudge = "Try comparing the height and angle of Zeno’s clues with where Maizie is standing.";
     if (yPct - targetCenterY > 24) {
@@ -423,7 +520,6 @@
 
   roomHitOverlayEl.addEventListener("click", handleRoomClick);
 
-  // Clue zoom drawer
   function setClueZoom(open) {
     clueZoomOpen = open;
     clueDrawer.hidden = !open;
@@ -433,7 +529,6 @@
   btnZoomClues.addEventListener("click", () => setClueZoom(!clueZoomOpen));
   btnCloseClues.addEventListener("click", () => setClueZoom(false));
 
-  // Progressive Hints
   btnHint.addEventListener("click", () => {
     const p = puzzles[activeIndex];
     const hintText = p.hints[Math.min(hintLevel, p.hints.length - 1)];
@@ -445,7 +540,6 @@
     }
   });
 
-  // Reveal Spot
   btnReveal.addEventListener("click", () => {
     const p = puzzles[activeIndex];
     solvedIds.add(p.id);
@@ -454,13 +548,23 @@
     renderTabs();
   });
 
-  // Next Puzzle Button
   btnNextPuzzle.addEventListener("click", () => {
     const nextIdx = (activeIndex + 1) % puzzles.length;
     loadPuzzle(nextIdx);
   });
 
-  // Initialize first puzzle
+  // Official Reveal Page toggle
+  if (btnToggleOfficialReveal && officialRevealDrawer) {
+    btnToggleOfficialReveal.addEventListener("click", () => {
+      const willOpen = officialRevealDrawer.hidden;
+      officialRevealDrawer.hidden = !willOpen;
+      btnToggleOfficialReveal.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      btnToggleOfficialReveal.textContent = willOpen
+        ? "Hide Official Reveal Page"
+        : "Show Official Reveal Page";
+    });
+  }
+
   loadPuzzle(0);
 
   /* ========================================================================
