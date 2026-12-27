@@ -1279,15 +1279,15 @@ a {
 /* Cropped detail of "Apo didras kinda" in assets/album/page-07.jpg */
 .detail-crop-apo {
   background-image: url("assets/album/page-07.jpg");
-  background-size: 360% auto;
-  background-position: 39% 78%;
+  background-size: 460% auto;
+  background-position: 35.5% 74%;
 }
 
 /* Cropped detail of April's Kittens on the ottoman in assets/album/page-04.jpg */
 .detail-crop-ottoman {
   background-image: url("assets/album/page-04.jpg");
-  background-size: 560% auto;
-  background-position: 39.5% 86%;
+  background-size: 620% auto;
+  background-position: 38.5% 86%;
 }
 
 .scavenger-list {
