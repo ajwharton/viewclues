@@ -467,13 +467,14 @@ a {
   margin-bottom: 0.9rem;
 }
 
-.panel-hand {
+.panel-hand,
+.panel-card .panel-hand {
   display: inline-block;
   font-family: var(--font-hand);
   font-size: 1.15rem;
-  color: var(--gutter-white);
-  background: var(--ink-700);
-  padding: 0.18rem 0.65rem;
+  color: var(--pure-white);
+  background: var(--ink-800);
+  padding: 0.2rem 0.7rem;
   border-radius: 4px;
   margin-bottom: 1rem;
 }
@@ -1095,8 +1096,8 @@ a {
 /* Cropped detail of "ZENO Tomatoes" crate in 11.ZenoBedroomSearch.jpg */
 .detail-crop-crate {
   background-image: url("11.ZenoBedroomSearch.jpg");
-  background-size: 560% auto;
-  background-position: 6.5% 91.5%;
+  background-size: 510% auto;
+  background-position: 4.5% 91.5%;
 }
 
 /* ==========================================================================
@@ -1325,8 +1326,8 @@ a {
 /* Cropped detail of "Maizie's Gallery" in 10.ZenoArtRoom.jpg */
 .detail-crop-gallery {
   background-image: url("10.ZenoArtRoom.jpg");
-  background-size: 650% auto;
-  background-position: 14.8% 11.5%;
+  background-size: 760% auto;
+  background-position: 13% 11.5%;
 }
 
 .detail-card figcaption {
