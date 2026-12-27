@@ -1,11 +1,11 @@
 {
-  "name": "viewclues-site",
+  "name": "viewclues",
   "version": "1.0.0",
   "private": true,
-  "description": "View Clues™ Puzzle Book Series & Zeno (Cat, Where Are You?) — Cloudflare Pages deployment",
+  "description": "View Clues™ Puzzle Book Series & Zeno (Cat, Where Are You?) — Cloudflare Workers Static Assets deployment",
   "scripts": {
     "build": "node scripts/build-pages.mjs",
-    "preview": "npm run build && npx wrangler pages dev dist",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name viewclues"
+    "preview": "npm run build && npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy"
   }
 }
