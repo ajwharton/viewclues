@@ -488,6 +488,48 @@ a {
   color: var(--ink-700);
 }
 
+/* Home & Classroom Discussion Callout */
+.discussion-card {
+  margin-top: 2.2rem;
+  background: var(--gutter-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2rem 2.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.2rem;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+.discussion-copy h3 {
+  font-size: 1.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.discussion-copy p:last-child {
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.discussion-prompts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.discussion-prompts li {
+  background: var(--paper-light);
+  border-left: 3px solid var(--ink-800);
+  padding: 0.65rem 1rem;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  color: var(--ink-900);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
 /* ==========================================================================
    Interactive Puzzles Section
    ========================================================================== */
@@ -949,6 +991,280 @@ a {
   margin-bottom: 1.1rem;
 }
 
+.craft-pullquote {
+  margin: 1.35rem 0 1.5rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--gutter-white);
+  border-left: 3.5px solid var(--ink-900);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: var(--shadow-card);
+}
+
+.craft-pullquote p {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-900);
+  margin-bottom: 0.45rem;
+}
+
+.craft-pullquote cite {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+.inline-egg-link {
+  color: var(--ink-900);
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.inline-egg-link:hover {
+  color: var(--accent-success);
+}
+
+.egg-links-box {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.egg-links-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-500);
+  margin-bottom: 0.8rem !important;
+}
+
+.egg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.egg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  background: var(--gutter-white);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-900);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.egg-chip:hover {
+  background: var(--ink-900);
+  color: var(--gutter-white);
+  transform: translateY(-1px);
+}
+
+.detail-card-link {
+  text-decoration: none;
+  display: block;
+}
+
+.detail-card-link .detail-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detail-card-link:hover .detail-card {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-page);
+}
+
+.detail-more {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+/* Cropped detail of "ZENO Tomatoes" crate in 11.ZenoBedroomSearch.jpg */
+.detail-crop-crate {
+  background-image: url("11.ZenoBedroomSearch.jpg");
+  background-size: 560% auto;
+  background-position: 6.5% 91.5%;
+}
+
+/* ==========================================================================
+   Creators Section
+   ========================================================================== */
+.section-creators {
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.creators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.creator-card {
+  background: var(--gutter-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2rem 2rem 1.85rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.creator-role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-500);
+  margin-bottom: 0.45rem;
+}
+
+.creator-card h3 {
+  font-size: 1.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.creator-card p {
+  font-size: 0.95rem;
+  color: var(--ink-700);
+  margin-bottom: 1rem;
+}
+
+.creator-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  text-underline-offset: 4px;
+}
+
+.creator-link:hover {
+  color: var(--accent-success);
+}
+
+.human-craft-banner {
+  margin-top: 1.75rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--paper-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.craft-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: var(--gutter-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.human-craft-banner p {
+  font-size: 0.9rem;
+  color: var(--ink-800);
+}
+
+/* ==========================================================================
+   Easter Eggs Field Guide Page (easter-eggs.html)
+   ========================================================================== */
+.guide-hero {
+  padding: 3.8rem 0 3.2rem;
+  background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.guide-title {
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  margin-bottom: 0.9rem;
+}
+
+.guide-lead {
+  max-width: 64ch;
+  font-size: 1.04rem;
+  color: var(--ink-700);
+}
+
+.guide-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.egg-article {
+  background: var(--gutter-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2.2rem;
+  align-items: center;
+  scroll-margin-top: 90px;
+}
+
+.egg-article-body h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  margin-bottom: 0.85rem;
+}
+
+.egg-article-body p {
+  font-size: 0.97rem;
+  color: var(--ink-700);
+  margin-bottom: 0.95rem;
+}
+
+.egg-external-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.2rem;
+}
+
+.aside-note {
+  background: var(--paper-light);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+}
+
+.aside-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-500);
+  margin-bottom: 0.7rem;
+}
+
+.aside-caption {
+  font-size: 0.9rem;
+  color: var(--ink-700);
+}
+
 .craft-details {
   margin: 1.8rem 0 0;
   display: grid;
@@ -1158,9 +1474,12 @@ a {
    ========================================================================== */
 @media (max-width: 960px) {
   .hero-grid,
-  .craft-grid {
+  .craft-grid,
+  .discussion-card,
+  .creators-grid,
+  .egg-article {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
+    gap: 2rem;
   }
 
   .steps-grid {

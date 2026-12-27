@@ -141,7 +141,7 @@
     {
       id: "kitchen",
       group: "bonus",
-      badge: "Bonus Web Puzzle",
+      badge: "Digital Companion Concept",
       tabTitle: "The Kitchen",
       title: "The Kitchen",
       subtitle: "Maizie crawls under the kitchen table, opens a lower cupboard, and checks the pantry.",
@@ -168,7 +168,7 @@
     {
       id: "hallway",
       group: "bonus",
-      badge: "Bonus Web Puzzle",
+      badge: "Digital Companion Concept",
       tabTitle: "The Hallway",
       title: "The Hallway & Stairs",
       subtitle: "Maizie checks behind the coats, looks under the bench, and peeks by the grandfather clock.",
