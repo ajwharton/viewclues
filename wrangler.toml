@@ -1,8 +1,16 @@
 name = "viewclues"
+main = "src/worker.js"
 compatibility_date = "2026-12-27"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "WAITLIST_DB"
+database_name = "viewclues-waitlist"
+database_id = "6711da64-4c1f-4c96-b58f-f6b08909973c"
 
 [observability]
 enabled = true

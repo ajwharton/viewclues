@@ -574,7 +574,7 @@
   const emailInput = document.getElementById("emailInput");
   const formStatus = document.getElementById("formStatus");
 
-  notifyForm.addEventListener("submit", (e) => {
+  notifyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -586,18 +586,46 @@
       return;
     }
 
-    try {
-      const saved = JSON.parse(localStorage.getItem("zenoCatWaitlist") || "[]");
-      if (!saved.includes(email)) {
-        saved.push(email);
-        localStorage.setItem("zenoCatWaitlist", JSON.stringify(saved));
-      }
-    } catch (_) {
-      // Ignore storage errors in private browsing
+    const submitBtn = notifyForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "Notify Me";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving…";
     }
-
     formStatus.classList.remove("is-error");
-    formStatus.textContent = `Thank you! We’ve noted ${email} for the Zeno Cat launch announcement.`;
-    emailInput.value = "";
+    formStatus.textContent = "";
+
+    try {
+      const resp = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          locale: "en",
+          sourcePath: window.location.pathname,
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || "Unable to save right now.");
+      }
+
+      formStatus.classList.remove("is-error");
+      formStatus.textContent = data.alreadySubscribed
+        ? `You’re already on the list! We’ll email ${email} as soon as Zeno launches.`
+        : `Thank you! We’ve added ${email} to the Zeno Cat launch list.`;
+      emailInput.value = "";
+    } catch (err) {
+      formStatus.classList.add("is-error");
+      formStatus.textContent =
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong saving your email. Please try again in a moment.";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 })();

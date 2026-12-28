@@ -560,7 +560,7 @@
   const emailInput = document.getElementById("emailInput");
   const formStatus = document.getElementById("formStatus");
 
-  notifyForm.addEventListener("submit", (e) => {
+  notifyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -572,16 +572,44 @@
       return;
     }
 
-    try {
-      const saved = JSON.parse(localStorage.getItem("zenoCatWaitlist") || "[]");
-      if (!saved.includes(email)) {
-        saved.push(email);
-        localStorage.setItem("zenoCatWaitlist", JSON.stringify(saved));
-      }
-    } catch (_) {}
-
+    const submitBtn = notifyForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "M’avertir";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enregistrement…";
+    }
     formStatus.classList.remove("is-error");
-    formStatus.textContent = `Merci ! Nous avons bien noté ${email} pour l’annonce de la sortie de Zeno.`;
-    emailInput.value = "";
+    formStatus.textContent = "";
+
+    try {
+      const resp = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          locale: "fr",
+          sourcePath: window.location.pathname,
+        }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || "Impossible d’enregistrer pour le moment.");
+      }
+
+      formStatus.classList.remove("is-error");
+      formStatus.textContent = data.alreadySubscribed
+        ? `Vous êtes déjà inscrit(e) ! Nous écrirons à ${email} dès la sortie de Zeno.`
+        : `Merci ! Nous avons bien ajouté ${email} à la liste de lancement de Zeno.`;
+      emailInput.value = "";
+    } catch (err) {
+      formStatus.classList.add("is-error");
+      formStatus.textContent =
+        "Une erreur est survenue lors de l’enregistrement. Veuillez réessayer dans un instant.";
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 })();
