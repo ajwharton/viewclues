@@ -70,7 +70,7 @@
       tag: "Épigraphe & Dédicace",
       title: "« Les enfants et les chats sont un paradoxe. »",
       caption:
-        "L’album s’ouvre sur une citation classique de 1955 tirée du Book of Cats de Walter Chandoha et une dédicace aux enfants et petits-enfants des créateurs.",
+        "L’album s’ouvre sur une citation classique de 1955 tirée du <em>Book of Cats</em> de Walter Chandoha et une dédicace aux enfants et petits-enfants des créateurs.",
     },
     {
       src: "/zeno/assets/album/page-11.jpg",
@@ -78,7 +78,7 @@
       tag: "Première double-page",
       title: "« Contre toute attente, Zeno vécut longtemps dans les bois. Seul. »",
       caption:
-        "Sur les hauteurs de la vallée boisée se dresse une maison paisible — et tout en bas, un petit chat tigré survit seul parmi les arbres.",
+        "Sur les hauteurs de la vallée boisée se dresse une maison paisible — et tout en bas, un petit chat tigré arborant le classique « M » sur le front survit seul parmi les arbres.",
     },
     {
       src: "/zeno/assets/album/page-01.jpg",
@@ -102,7 +102,7 @@
       tag: "Un accueil plein de douceur",
       title: "« N’aie pas peur. Ici, tu seras au chaud et au sec. »",
       caption:
-        "Maizie reste immobile et lui parle d’une voix apaisante, sachant comprendre les animaux — jusqu’à ce que Zeno la suive prudemment à l’intérieur.",
+        "Maizie reste immobile et lui parle d’une voix rassurante, connaissant bien les habitudes des animaux — jusqu’à ce que Zeno la suive prudemment par la porte arrière.",
     },
     {
       src: "/zeno/assets/album/page-08.jpg",
@@ -110,7 +110,7 @@
       tag: "Dans la maison",
       title: "Une soucoupe de lait — et une caisse nommée ZENO",
       caption:
-        "Maizie accroche son manteau, verse du lait à son visiteur et grimpe sur une chaise pour attraper la caisse en bois ZENO Tomatoes afin de lui préparer un lit.",
+        "Maizie accroche son manteau, verse du lait à son visiteur et grimpe sur une chaise-escabeau pour attraper la caisse en bois ZENO Tomatoes afin de lui préparer un lit.",
     },
   ];
 
@@ -133,7 +133,7 @@
     flipbookImg.alt = `${item.tag} : ${item.title}`;
     flipbookTag.textContent = item.tag;
     flipbookTitle.textContent = item.title;
-    flipbookCaption.textContent = item.caption;
+    flipbookCaption.innerHTML = item.caption;
     previewCounter.textContent = `${currentStoryIdx + 1} / ${storySpreads.length}`;
 
     flipbookThumbs.querySelectorAll(".flipbook-thumb").forEach((el, i) => {

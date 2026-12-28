@@ -70,7 +70,7 @@
       tag: "Epigraph & Dedication",
       title: "“Kids and cats are a paradox.”",
       caption:
-        "Opening with a classic 1955 quote from Walter Chandoha’s Book of Cats and a dedication to the creators’ children and grandchildren.",
+        "Opening with a classic 1955 quote from Walter Chandoha’s <em>Book of Cats</em> and a dedication to the creators’ children and grandchildren.",
     },
     {
       src: "assets/album/page-11.jpg",
@@ -78,7 +78,7 @@
       tag: "Opening Spread",
       title: "“Against all odds, Zeno lived long amongst the woods. Alone.”",
       caption:
-        "High above the forested valley sits a quiet house—and deep in the woods below, a small tabby cat survives on his own.",
+        "High above the forested valley sits a quiet house—and deep in the woods below, a small tabby cat with the classic letter “M” on his forehead survives on his own.",
     },
     {
       src: "assets/album/page-01.jpg",
@@ -86,7 +86,7 @@
       tag: "Introducing “View Clues”",
       title: "“To survive, he learned to hide, from predators and prey alike.”",
       caption:
-        "In spring, summer, and autumn, readers first see Zeno in the woods alongside the three right-hand “view clues” showing what Zeno sees.",
+        "Through spring, summer, and autumn, readers first see Zeno in the woods alongside the three right-hand “view clues” showing what Zeno sees.",
     },
     {
       src: "assets/album/page-02.jpg",
@@ -102,7 +102,7 @@
       tag: "A Kind Welcome",
       title: "“It’s okay; don’t be afraid. Here you can be warm and dry.”",
       caption:
-        "Maizie stands still and speaks gently—wise to animal ways—until Zeno cautiously follows her through the front door.",
+        "Maizie stands still and speaks reassuringly—wise to animals’ ways—until Zeno cautiously follows her through the back door.",
     },
     {
       src: "assets/album/page-08.jpg",
@@ -110,7 +110,7 @@
       tag: "Inside the House",
       title: "A saucer of milk—and a crate named ZENO",
       caption:
-        "Maizie hangs up her coat, pours milk for her visitor, and climbs onto a chair to pull down the wooden ZENO Tomatoes crate for his bed.",
+        "Maizie hangs up her coat, pours milk for her visitor, and climbs up onto a step-stool chair to pull down the wooden ZENO Tomatoes crate to make him a bed.",
     },
   ];
 
@@ -133,7 +133,7 @@
     flipbookImg.alt = `${item.tag}: ${item.title}`;
     flipbookTag.textContent = item.tag;
     flipbookTitle.textContent = item.title;
-    flipbookCaption.textContent = item.caption;
+    flipbookCaption.innerHTML = item.caption;
     previewCounter.textContent = `${currentStoryIdx + 1} / ${storySpreads.length}`;
 
     flipbookThumbs.querySelectorAll(".flipbook-thumb").forEach((el, i) => {
