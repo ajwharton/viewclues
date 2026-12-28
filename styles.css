@@ -1285,6 +1285,13 @@ a {
   white-space: nowrap;
 }
 
+/* Cropped detail of the Escher-style Paradox cover font in assets/album/page-13.jpg */
+.detail-crop-paradox-font {
+  background-image: url("assets/album/page-13.jpg");
+  background-size: 135% auto;
+  background-position: 50% 42%;
+}
+
 /* Cropped detail of "ZENO Tomato's" close-up in assets/album/page-17.jpg */
 .detail-crop-crate-closeup {
   background-image: url("assets/album/page-17.jpg");
