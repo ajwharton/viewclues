@@ -8,7 +8,7 @@
     {
       src: "assets/album/page-13.jpg",
       label: "Front Cover · Zeno (Cat, Where Are You?)",
-      alt: "Front cover of Zeno (Cat, Where Are You?) by C.J. Risley and Nip Rogers",
+      alt: "Front cover of Zeno (Cat, Where Are You?) by CJ Risley and Nip Rogers",
       isCover: true,
     },
     {
@@ -110,7 +110,7 @@
       tag: "Inside the House",
       title: "A saucer of milk—and a crate named ZENO",
       caption:
-        "Maizie hangs up her coat, pours milk for her visitor, and climbs onto a chair to pull down the wooden ZENO Tomato’s crate for his bed.",
+        "Maizie hangs up her coat, pours milk for her visitor, and climbs onto a chair to pull down the wooden ZENO Tomatoes crate for his bed.",
     },
   ];
 

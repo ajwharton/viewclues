@@ -8,7 +8,7 @@
     {
       src: "/zeno/assets/album/page-13.jpg",
       label: "Couverture · Zeno (Chat, où es-tu ?)",
-      alt: "Couverture originale de Zeno (Cat, Where Are You?) par C.J. Risley et Nip Rogers",
+      alt: "Couverture originale de Zeno (Cat, Where Are You?) par CJ Risley et Nip Rogers",
       isCover: true,
     },
     {
@@ -110,7 +110,7 @@
       tag: "Dans la maison",
       title: "Une soucoupe de lait — et une caisse nommée ZENO",
       caption:
-        "Maizie accroche son manteau, verse du lait à son visiteur et grimpe sur une chaise pour attraper la caisse en bois ZENO Tomato’s afin de lui préparer un lit.",
+        "Maizie accroche son manteau, verse du lait à son visiteur et grimpe sur une chaise pour attraper la caisse en bois ZENO Tomatoes afin de lui préparer un lit.",
     },
   ];
 
