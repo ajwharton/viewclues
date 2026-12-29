@@ -83,6 +83,33 @@
       color: var(--accent-warm);
     }
 
+    .style-pills {
+      display: inline-flex;
+      gap: 0.3rem;
+      background: var(--paper-light);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .style-pill {
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-500);
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .style-pill.is-active {
+      background: var(--ink-900);
+      color: var(--gutter-white);
+    }
+
     .intensity-control {
       display: inline-flex;
       align-items: center;
@@ -399,8 +426,13 @@
       <section class="spyglass-card" id="hiderPanel">
         <div class="mode-bar">
           <span class="step-badge" id="activeSlotBadge">Step 1 · Snap Clue 1 of 3</span>
+          <div class="style-pills" role="tablist" aria-label="Sketch style">
+            <button type="button" class="style-pill is-active" data-style="crosshatch" role="tab" aria-selected="true">Cross-Hatch</button>
+            <button type="button" class="style-pill" data-style="pencil" role="tab" aria-selected="false">Pencil</button>
+            <button type="button" class="style-pill" data-style="inkwash" role="tab" aria-selected="false">Ink Wash</button>
+          </div>
           <label class="intensity-control">
-            <span>Sketch</span>
+            <span>Lines</span>
             <input type="range" id="sketchSlider" min="1" max="10" value="6" />
           </label>
         </div>
