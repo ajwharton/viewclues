@@ -4,7 +4,7 @@
   /* ========================================================================
      Tab Switcher Between the 4 Games
      ======================================================================== */
-  const gameTabs = document.querySelectorAll(".game-tab");
+  const gameTabs = document.querySelectorAll("button.game-tab");
   const panels = {
     match: document.getElementById("panel-match"),
     blueprint: document.getElementById("panel-blueprint"),

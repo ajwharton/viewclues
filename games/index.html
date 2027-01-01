@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>View Clues™ Playroom — 4 Spatial Games with Zeno Cat</title>
+  <title>View Clues™ Playroom — 5 Spatial Games with Zeno Cat</title>
   <meta
     name="description"
-    content="Play four reverse-perspective and 3D spatial games inspired by Zeno (Cat, Where Are You?): Match the Vantage, Zeno's Blueprint, The Curiosity Magnifier, and Zeno's Footprint Trail."
+    content="Play five reverse-perspective and 3D spatial games inspired by Zeno (Cat, Where Are You?): Match the Vantage, Zeno's Blueprint, The Curiosity Magnifier, Zeno's Footprint Trail, and Zeno's Spyglass."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,8 +39,8 @@
     /* Game Selector Bar */
     .game-switcher {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.7rem;
       margin-bottom: 1.75rem;
     }
 
@@ -48,8 +48,10 @@
       background: var(--gutter-white);
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 0.9rem 0.95rem;
+      padding: 0.85rem 0.9rem;
       text-align: left;
+      text-decoration: none;
+      color: var(--ink-900);
       cursor: pointer;
       transition: all 0.18s ease;
       display: flex;
@@ -642,7 +644,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-title">View Clues™ Playroom</span>
-          <span class="brand-sub">4 Spatial Games with Zeno</span>
+          <span class="brand-sub">5 Spatial Games with Zeno</span>
         </span>
       </a>
 
@@ -658,14 +660,15 @@
     <div class="container">
       <div class="playroom-header">
         <p class="eyebrow eyebrow-accent">View Clues™ Interactive Prototypes</p>
-        <h1>Four Ways to Think Like Zeno</h1>
+        <h1>Five Ways to Think Like Zeno</h1>
         <p>
-          Try all four spatial-reasoning games—from matching reverse-perspective clues and rotating
-          top-down floorplans to hunting for family heirlooms with a magnifying glass.
+          Try all five spatial-reasoning games—from matching reverse-perspective clues, rotating
+          top-down floorplans, and hunting for family heirlooms to snapping live graphite View Clues
+          in your own room!
         </p>
       </div>
 
-      <!-- 4-Game Switcher -->
+      <!-- 5-Game Switcher -->
       <div class="game-switcher" role="tablist" aria-label="Choose a Zeno game">
         <button type="button" class="game-tab is-active" data-game="match" role="tab" aria-selected="true">
           <span class="game-tab-num">Game 01</span>
@@ -687,6 +690,11 @@
           <span class="game-tab-title">Footprint Trail</span>
           <span class="game-tab-desc">Eliminate spots using 3 spatial riddles to catch Zeno</span>
         </button>
+        <a href="/play/" class="game-tab">
+          <span class="game-tab-num">Game 05 · Camera</span>
+          <span class="game-tab-title">Zeno’s Spyglass &rarr;</span>
+          <span class="game-tab-desc">Snap 3 live sketched View Clues in your own room!</span>
+        </a>
       </div>
 
       <!-- ====================================================================
