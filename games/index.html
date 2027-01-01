@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>View Clues™ Playroom — 4 Spatial Games with Zeno Cat</title>
+  <meta
+    name="description"
+    content="Play four reverse-perspective and 3D spatial games inspired by Zeno (Cat, Where Are You?): Match the Vantage, Zeno's Blueprint, The Curiosity Magnifier, and Zeno's Footprint Trail."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .playroom-main {
+      padding: 2.2rem 0 4.5rem;
+    }
+
+    .playroom-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .playroom-header h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      margin-bottom: 0.55rem;
+    }
+
+    .playroom-header p {
+      color: var(--ink-700);
+      font-size: 0.98rem;
+    }
+
+    /* Game Selector Bar */
+    .game-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .game-tab {
+      background: var(--gutter-white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: 0 4px 12px -8px rgba(31, 30, 27, 0.2);
+    }
+
+    .game-tab:hover {
+      border-color: var(--ink-900);
+      transform: translateY(-1px);
+    }
+
+    .game-tab.is-active {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: var(--gutter-white);
+    }
+
+    .game-tab-num {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-warm);
+    }
+
+    .game-tab.is-active .game-tab-num {
+      color: #f0b195;
+    }
+
+    .game-tab-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .game-tab-desc {
+      font-size: 0.78rem;
+      color: var(--ink-500);
+      line-height: 1.35;
+    }
+
+    .game-tab.is-active .game-tab-desc {
+      color: var(--paper-toned);
+    }
+
+    /* Game Stage Card */
+    .game-panel {
+      background: var(--gutter-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-page);
+    }
+
+    .game-panel[hidden] {
+      display: none;
+    }
+
+    .game-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.2rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .game-top h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .game-top p {
+      font-size: 0.92rem;
+      color: var(--ink-700);
+      max-width: 60ch;
+    }
+
+    .level-pills {
+      display: inline-flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      padding: 0.42rem 0.85rem;
+      background: var(--paper-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+
+    .level-pill.is-active {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: var(--gutter-white);
+    }
+
+    /* ======================================================================
+       GAME 1: MATCH THE VANTAGE
+       ====================================================================== */
+    .match-room-wrap {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-toned);
+      overflow: hidden;
+    }
+
+    .match-room-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      clip-path: inset(0 25% 0 0);
+      transform: scale(1.3333);
+      transform-origin: left center;
+    }
+
+    .match-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 44px;
+      height: 44px;
+      padding: 0 0.7rem;
+      border-radius: 999px;
+      border: 2.5px solid var(--ink-900);
+      background: var(--gutter-white);
+      color: var(--ink-900);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .match-pin:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .match-pin.is-ready {
+      border-color: var(--accent-warm);
+      background: #fff4ee;
+      animation: pinPulse 1.1s infinite alternate;
+    }
+
+    .match-pin.is-matched {
+      background: var(--accent-success);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    @keyframes pinPulse {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .match-clues-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .match-clue-card {
+      background: var(--paper-light);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .match-clue-card:hover {
+      border-color: var(--ink-900);
+    }
+
+    .match-clue-card.is-selected {
+      border-color: var(--accent-warm);
+      background: #fff7f3;
+      box-shadow: 0 0 0 2px rgba(181, 79, 42, 0.18);
+    }
+
+    .match-clue-card.is-solved {
+      border-color: var(--accent-success);
+      background: var(--accent-success-bg);
+      cursor: default;
+    }
+
+    .match-clue-art {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--paper-toned);
+      border: 1px solid rgba(31, 30, 27, 0.14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .match-clue-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .match-clue-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-500);
+    }
+
+    .match-clue-quote {
+      font-family: var(--font-hand);
+      font-size: 1.05rem;
+      color: var(--ink-900);
+      line-height: 1.25;
+    }
+
+    /* ======================================================================
+       GAME 2: ZENO'S BLUEPRINT
+       ====================================================================== */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .blueprint-canvas-wrap {
+      background: var(--paper-light);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .blueprint-sidebar {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .bp-box {
+      background: var(--paper-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .bp-box-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--ink-500);
+      margin-bottom: 0.5rem;
+    }
+
+    .bp-target-quote {
+      font-family: var(--font-hand);
+      font-size: 1.18rem;
+      color: var(--ink-900);
+      line-height: 1.35;
+    }
+
+    .bp-sightline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .bp-slot {
+      background: var(--gutter-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+    }
+
+    .bp-slot-dir {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-500);
+      margin-bottom: 0.2rem;
+    }
+
+    .bp-slot-val {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    .bp-rotate-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    /* ======================================================================
+       GAME 3: THE CURIOSITY MAGNIFIER
+       ====================================================================== */
+    .magnifier-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .magnifier-stage {
+      position: relative;
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper-toned);
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .magnifier-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .mag-lens {
+      position: absolute;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 3px solid var(--ink-900);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background-repeat: no-repeat;
+      display: none;
+      z-index: 6;
+    }
+
+    .mag-found-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-success);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .mag-checklist {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .mag-item {
+      background: var(--paper-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mag-item.is-found {
+      background: var(--accent-success-bg);
+      border-color: rgba(47, 75, 60, 0.38);
+    }
+
+    .mag-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink-900);
+    }
+
+    .mag-item-fact {
+      margin-top: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--ink-700);
+    }
+
+    /* ======================================================================
+       GAME 4: ZENO'S FOOTPRINT TRAIL
+       ====================================================================== */
+    .trail-clues-box {
+      background: var(--paper-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .trail-clue-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .trail-clue-list li {
+      font-family: var(--font-hand);
+      font-size: 1.16rem;
+      color: var(--ink-900);
+    }
+
+    .trail-spots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .trail-spot {
+      background: var(--gutter-white);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: all 0.18s ease;
+    }
+
+    .trail-spot.is-eliminated {
+      opacity: 0.42;
+      background: var(--paper-light);
+      border-style: dashed;
+      text-decoration: line-through;
+    }
+
+    .trail-spot.is-winner {
+      background: var(--accent-success-bg);
+      border-color: var(--accent-success);
+      border-width: 2px;
+    }
+
+    .trail-spot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .trail-spot-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink-900);
+    }
+
+    .trail-spot-meta {
+      font-size: 0.8rem;
+      color: var(--ink-500);
+    }
+
+    .trail-spot-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .trail-mini-btn {
+      flex: 1;
+      padding: 0.38rem 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-light);
+      color: var(--ink-800);
+      cursor: pointer;
+    }
+
+    .trail-mini-btn:hover {
+      border-color: var(--ink-900);
+    }
+
+    .trail-mini-btn.is-primary {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: var(--gutter-white);
+    }
+
+    /* Shared Feedback Strip */
+    .game-status-bar {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--paper-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .game-status-bar.is-solved {
+      background: var(--accent-success-bg);
+      border-color: rgba(47, 75, 60, 0.35);
+    }
+
+    .game-status-text {
+      font-size: 0.92rem;
+      color: var(--ink-900);
+    }
+
+    @media (max-width: 900px) {
+      .game-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .blueprint-grid,
+      .magnifier-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .match-clues-grid,
+      .trail-spots-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-panel {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/zeno/" class="brand" aria-label="Back to Zeno Cat">
+        <span class="zeno-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 17L7 5L17 11C19.5 10 22 9.5 24 9.5C26 9.5 28.5 10 31 11L41 5L39 17C41 20 42 23.5 41.5 27C40.5 34 33.5 38.5 24 38.5C14.5 38.5 7.5 34 6.5 27C6 23.5 7 20 9 17Z" fill="#F8F7F2" stroke="#24231F" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M21 10.5L21.5 15.5M24 9.8L24 16M27 10.5L26.5 15.5" stroke="#24231F" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="17.5" cy="22.5" r="2" fill="#24231F"/>
+            <circle cx="30.5" cy="22.5" r="2" fill="#24231F"/>
+            <path d="M22.2 26.5H25.8L24 28.5L22.2 26.5Z" fill="#24231F"/>
+            <path d="M24 28.5C24 30.5 21.8 31.5 20.3 30.7M24 28.5C24 30.5 26.2 31.5 27.7 30.7" stroke="#24231F" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M13 25.5L4 24.2M13 28L3.5 29.5M35 25.5L44 24.2M35 28L44.5 29.5" stroke="#24231F" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">View Clues™ Playroom</span>
+          <span class="brand-sub">4 Spatial Games with Zeno</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation">
+        <a href="/play/">Spyglass Camera</a>
+        <a href="/zeno/">The Book</a>
+        <a href="/" class="nav-cta">&larr; View Clues Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="playroom-main">
+    <div class="container">
+      <div class="playroom-header">
+        <p class="eyebrow eyebrow-accent">View Clues™ Interactive Prototypes</p>
+        <h1>Four Ways to Think Like Zeno</h1>
+        <p>
+          Try all four spatial-reasoning games—from matching reverse-perspective clues and rotating
+          top-down floorplans to hunting for family heirlooms with a magnifying glass.
+        </p>
+      </div>
+
+      <!-- 4-Game Switcher -->
+      <div class="game-switcher" role="tablist" aria-label="Choose a Zeno game">
+        <button type="button" class="game-tab is-active" data-game="match" role="tab" aria-selected="true">
+          <span class="game-tab-num">Game 01</span>
+          <span class="game-tab-title">Match the Vantage</span>
+          <span class="game-tab-desc">Pair 3 scrambled View Clues to spots A, B, and C</span>
+        </button>
+        <button type="button" class="game-tab" data-game="blueprint" role="tab" aria-selected="false">
+          <span class="game-tab-num">Game 02</span>
+          <span class="game-tab-title">Zeno’s Blueprint</span>
+          <span class="game-tab-desc">Place &amp; rotate Zeno on a 2D floorplan to match his view</span>
+        </button>
+        <button type="button" class="game-tab" data-game="magnifier" role="tab" aria-selected="false">
+          <span class="game-tab-num">Game 03</span>
+          <span class="game-tab-title">Curiosity Magnifier</span>
+          <span class="game-tab-desc">Slide a magnifying glass across Nip’s spreads to find heirlooms</span>
+        </button>
+        <button type="button" class="game-tab" data-game="trail" role="tab" aria-selected="false">
+          <span class="game-tab-num">Game 04</span>
+          <span class="game-tab-title">Footprint Trail</span>
+          <span class="game-tab-desc">Eliminate spots using 3 spatial riddles to catch Zeno</span>
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           GAME 1: MATCH THE VANTAGE
+           ==================================================================== -->
+      <section class="game-panel" id="panel-match">
+        <div class="game-top">
+          <div>
+            <h2>Match the Vantage</h2>
+            <p>
+              Tap a <strong>View Clue card</strong> below, then tap the matching spot
+              (<strong>A</strong>, <strong>B</strong>, or <strong>C</strong>) in the room where Zeno
+              would see that exact view.
+            </p>
+          </div>
+          <div class="level-pills" id="matchLevelPills"></div>
+        </div>
+
+        <div class="match-room-wrap" id="matchRoomWrap">
+          <img id="matchRoomImg" src="/zeno/assets/album/page-04.jpg" alt="Room panorama for Match the Vantage" />
+          <div id="matchPinsLayer"></div>
+        </div>
+
+        <div class="match-clues-grid" id="matchCluesGrid"></div>
+
+        <div class="game-status-bar" id="matchStatusBar">
+          <span class="game-status-text" id="matchStatusText">Step 1: Tap any View Clue card below to select it.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="matchNextBtn" hidden>Next Room &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GAME 2: ZENO'S BLUEPRINT
+           ==================================================================== -->
+      <section class="game-panel" id="panel-blueprint" hidden>
+        <div class="game-top">
+          <div>
+            <h2>Zeno’s Blueprint</h2>
+            <p>
+              Click any <strong>perch dot</strong> on the top-down floorplan to move Zeno, then
+              <strong>rotate his view</strong> until his Left · Center · Right sightline matches the
+              target View Clue!
+            </p>
+          </div>
+          <div class="level-pills" id="bpLevelPills"></div>
+        </div>
+
+        <div class="blueprint-grid">
+          <div class="blueprint-canvas-wrap">
+            <svg id="blueprintSvg" class="blueprint-svg" viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <div class="blueprint-sidebar">
+            <div class="bp-box">
+              <div class="bp-box-title">Target View Clue</div>
+              <p class="bp-target-quote" id="bpTargetQuote"></p>
+            </div>
+
+            <div class="bp-box">
+              <div class="bp-box-title">What Zeno Sees Right Now</div>
+              <div class="bp-sightline-strip">
+                <div class="bp-slot">
+                  <span class="bp-slot-dir">Left</span>
+                  <span class="bp-slot-val" id="bpSeeLeft">—</span>
+                </div>
+                <div class="bp-slot">
+                  <span class="bp-slot-dir">Center</span>
+                  <span class="bp-slot-val" id="bpSeeCenter">—</span>
+                </div>
+                <div class="bp-slot">
+                  <span class="bp-slot-dir">Right</span>
+                  <span class="bp-slot-val" id="bpSeeRight">—</span>
+                </div>
+              </div>
+              <div class="bp-rotate-controls">
+                <button type="button" class="tool-btn" id="bpTurnLeft">&larr; Turn Left</button>
+                <span id="bpFacingLabel" style="font-size:0.82rem;color:var(--ink-500);">Facing: East</span>
+                <button type="button" class="tool-btn" id="bpTurnRight">Turn Right &rarr;</button>
+              </div>
+            </div>
+
+            <div class="game-status-bar" id="bpStatusBar" style="margin-top:0;">
+              <span class="game-status-text" id="bpStatusText">Move Zeno to a perch dot and turn his view to match!</span>
+              <button type="button" class="btn btn-primary btn-sm" id="bpNextBtn" hidden>Next Blueprint &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GAME 3: THE CURIOSITY MAGNIFIER
+           ==================================================================== -->
+      <section class="game-panel" id="panel-magnifier" hidden>
+        <div class="game-top">
+          <div>
+            <h2>The Curiosity Magnifier</h2>
+            <p>
+              Slide the magnifying glass across Nip Rogers’ hand-drawn spreads and
+              <strong>click/tap each hidden family heirloom</strong> to unlock its Curiosity Card!
+            </p>
+          </div>
+          <div class="level-pills" id="magLevelPills"></div>
+        </div>
+
+        <div class="magnifier-layout">
+          <div class="magnifier-stage" id="magStage">
+            <img id="magImg" src="/zeno/assets/album/page-09.jpg" alt="Hand-drawn book spread for Curiosity Magnifier" />
+            <div class="mag-lens" id="magLens"></div>
+            <div id="magPinsLayer"></div>
+          </div>
+
+          <div class="mag-checklist" id="magChecklist"></div>
+        </div>
+
+        <div class="game-status-bar" id="magStatusBar">
+          <span class="game-status-text" id="magStatusText">Hover or drag across the drawing to magnify, then click an heirloom!</span>
+          <button type="button" class="btn btn-primary btn-sm" id="magNextBtn" hidden>Next Spread &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           GAME 4: ZENO'S FOOTPRINT TRAIL
+           ==================================================================== -->
+      <section class="game-panel" id="panel-trail" hidden>
+        <div class="game-top">
+          <div>
+            <h2>Zeno’s Footprint Trail</h2>
+            <p>
+              Read Zeno’s three spatial riddles. Cross out the hiding spots that don’t fit, then
+              tap <strong>Catch Zeno!</strong> on the one spot that matches every clue.
+            </p>
+          </div>
+          <div class="level-pills" id="trailLevelPills"></div>
+        </div>
+
+        <div class="trail-clues-box">
+          <span class="bp-box-title" id="trailRiddleLabel">Trail 1 of 5 · Zeno’s 3 Clues</span>
+          <ol class="trail-clue-list" id="trailClueList"></ol>
+        </div>
+
+        <div class="trail-spots-grid" id="trailSpotsGrid"></div>
+
+        <div class="game-status-bar" id="trailStatusBar">
+          <span class="game-status-text" id="trailStatusText">Eliminate impossible spots or tap “Catch Zeno!” when you’re sure.</span>
+          <button type="button" class="btn btn-primary btn-sm" id="trailNextBtn" hidden>Next Trail &rarr;</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="games.js"></script>
+</body>
+</html>
